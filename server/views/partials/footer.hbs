@@ -1,0 +1,25 @@
+<footer>
+  <div class="footer-shell">
+    <div class="footer-brand">
+      <img src="/images/favicon-196x196.png" alt="{{site_name}} logo" width="32" height="32" />
+      <div>
+        <strong>{{site_name}}</strong>
+        <span>Built for modern link operations.</span>
+      </div>
+    </div>
+    <p>
+      <a href="/terms" title="Terms of Service">Terms of Service</a>
+      {{#if report_email}} 
+       <span>|</span>
+       <a href="/report" title="Report abuse">Report Abuse</a>
+      {{/if}}
+      {{#if contact_email}}
+        <span>|</span> 
+        <button class="link" hx-get="/get-support-email" hx-swap="outerHTML">
+          <span>{{> icons/spinner}}</span>
+          Contact us
+        </button>
+      {{/if}}
+    </p>
+  </div>
+</footer>

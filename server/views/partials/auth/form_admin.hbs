@@ -1,0 +1,50 @@
+<section class="auth-shell admin-shell">
+  <div class="auth-promo">
+    <img src="/images/logo.png" alt="{{site_name}}" class="auth-logo" />
+    <span class="hero-badge">Workspace setup</span>
+    <h1>Configure your first administrator and unlock the full Tinylinkr dashboard.</h1>
+    <p>This initial account will manage branding, links, domains, and platform settings for your deployment.</p>
+  </div>
+  <form id="login-signup" hx-post="/api/auth/create-admin" hx-swap="outerHTML">
+    <div class="auth-card-intro">
+      <span class="eyebrow">First-time setup</span>
+      <h2>Create the admin account</h2>
+      <p>Use a strong password for the primary owner of this workspace.</p>
+    </div>
+    <label class="{{#if errors.email}}error{{/if}}">
+      Email address:
+      <input
+        name="email"
+        id="email"
+        type="email"
+        autofocus="true"
+        placeholder="Email address..."
+        hx-preserve="true"
+      />
+      {{#if errors.email}}<p class="error">{{errors.email}}</p>{{/if}}
+    </label>
+    <label class="{{#if errors.password}}error{{/if}}">
+      Password:
+      <input
+        name="password"
+        id="password"
+        type="password"
+        placeholder="Password..."
+        hx-preserve="true"
+      />
+      {{#if errors.password}}<p class="error">{{errors.password}}</p>{{/if}}
+    </label>
+    <div class="buttons-wrapper admin-form">
+      <button type="submit" class="secondary full">
+        <span>{{> icons/new_user}}</span>
+        <span>{{> icons/spinner}}</span>
+        Create admin account
+      </button>
+    </div>
+    {{#unless errors}}
+      {{#if error}}
+        <p class="error">{{error}}</p>
+      {{/if}}
+    {{/unless}}
+  </form>
+</section>
